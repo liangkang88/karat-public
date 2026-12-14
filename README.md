@@ -56,6 +56,10 @@ optional 0x aggregator route.
 - **Not an audit service.** The risk report is a reading of public data, not a security guarantee.
 - Dividend claiming and the token-template gallery are **desktop-client-only** features and are **not** part of the H5 app.
   Swap and the read-only crowdfund plaza **are** available in H5.
+- **Not charging a referral commission.** The token template keeps two split constants
+  (`CREATOR_BPS_OF_PLATFORM`, `REFERRER_BPS_OF_PLATFORM`) for a possible future programme, but the
+  platform tax they are a percentage of is `0`, so both evaluate to `0`. There is no referral UI, no
+  referral payout, and no setter: the value is compiled into each token and cannot be changed afterwards.
 
 ---
 
