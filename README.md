@@ -6,8 +6,8 @@ KARAT lets anyone deploy an ERC-20 token in a single transaction, browse a templ
 and read an on-chain risk report for any BSC token — **without connecting a wallet or signing anything**
 for the read-only parts.
 
-Live app: **https://karat-sim.pages.dev**
-Mobile (H5): **https://karat-sim.pages.dev/sim/**
+Live app: **https://www.karat001.com**
+Mobile (H5): **https://www.karat001.com/sim/**
 
 ---
 
@@ -35,6 +35,18 @@ and without any signature**.
 > Risk reports are automated readings of public chain data — they are **not audits and not investment advice**.
 > They can be incomplete, delayed, or invalidated later by the token owner.
 
+### 4. Crowdfund plaza (read-only browsing)
+
+A list of community crowdfunds that were reported to the platform index, sorted by deadline rather than by
+popularity. Every card is labelled **unreviewed**; nothing on the plaza is an endorsement. Contributions are
+signed in the user's own wallet and settle through the crowdfund contract, not through us.
+
+### 5. Swap (PancakeSwap V2 / V3)
+
+The mobile app quotes both PancakeSwap V2 and V3 for a pair, shows the better route with the price impact,
+and executes it from the user's wallet through a fixed service-fee contract. Desktop additionally offers an
+optional 0x aggregator route.
+
 ---
 
 ## What it is not
@@ -42,7 +54,8 @@ and without any signature**.
 - **Not a broker, exchange, custodian, or investment adviser.** KARAT never holds your assets.
 - **Not a wallet.** There is no KARAT-managed custody of user funds on the hosted site.
 - **Not an audit service.** The risk report is a reading of public data, not a security guarantee.
-- Swap routing and dividend claiming are **desktop-client-only** features and are **not** part of the H5 app.
+- Dividend claiming and the token-template gallery are **desktop-client-only** features and are **not** part of the H5 app.
+  Swap and the read-only crowdfund plaza **are** available in H5.
 
 ---
 
@@ -51,6 +64,8 @@ and without any signature**.
 | Contract | Address |
 |---|---|
 | Token factory (fee tier price; currently `0`) | `0x450260dcf91fcddfd0be94ff06141942353e432f` |
+| Swap service-fee router (0.10% on swaps) | `0x21Fa024299C58a16B718cDE3406d92C8aB89fa98` |
+| Crowdfund factory (creates v3 crowdfunds) | `0x42639cf370b9184e862bb6879ff16697a75f0f5f` |
 | Platform fee wallet | `0x14d6FcF3338E6656e753B3409d0f113D226005Bb` |
 
 Fee tiers are read from the factory on-chain. At the time of writing all deployment tiers have a price of `0`.
